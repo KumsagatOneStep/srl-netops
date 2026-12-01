@@ -1,0 +1,20 @@
+groups:
+  - name: srl-netops
+    rules:
+      - alert: BGPSessionDown
+        expr: network_instance_protocols_bgp_neighbor_session_state{session_state!="established"} == 1
+        for: 30s
+        labels:
+          severity: critical
+        annotations:
+          summary: "BGP session not established"
+          description: "node {{ $labels.source }} neighbor {{ $labels.neighbor_peer_address }}"
+
+      - alert: InterfaceDown
+        expr: interface_oper_state{oper_state="down", interface_name="ethernet-1/1"} == 1
+        for: 0s
+        labels:
+          severity: warning
+        annotations:
+          summary: "Interface down"
+          description: "node {{ $labels.source }} interface {{ $labels.interface_name }}"

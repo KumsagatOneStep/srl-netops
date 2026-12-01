@@ -27,6 +27,7 @@ topology:
       image: prom/prometheus:v3.16.0
       binds:
         - prometheus/prometheus.yml:/etc/prometheus/prometheus.yml:ro
+        - prometheus/alerts.yml:/etc/prometheus/alerts.yml:ro
       cmd: --config.file=/etc/prometheus/prometheus.yml
       ports:
         - 9090:9090
