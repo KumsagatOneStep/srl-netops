@@ -1,0 +1,43 @@
+log: true
+debug: true
+username: admin 
+password: ${SRL_PASSWORD}
+skip-verify: true
+encoding: json
+
+targets:
+  srl1:57400:
+    name: srl1
+  srl2:57400:
+    name: srl2
+
+subscriptions:
+  interfaces:
+    paths:
+      - /interface[name=*]/statistics/in-octets
+      - /interface[name=*]/statistics/out-octets
+      - /interface[name=*]/statistics/in-error-packets
+      - /interface[name=*]/statistics/out-error-packets
+      - /interface[name=*]/oper-state
+    stream-mode: sample
+    sample-interval: 10s
+
+  bgp:
+    paths:
+      - /network-instance[name=default]/protocols/bgp/neighbor[peer-address=*]/session-state
+    stream-mode: sample
+    sample-interval: 10s
+
+  platform:
+    paths:
+      - /platform/control[slot=*]/cpu
+      - /platform/control[slot=*]/memory/
+    stream-mode: sample
+    sample-interval: 10s
+
+outputs:
+  prom:
+    type: prometheus
+    listen: :9273
+    path: /metrics
+    strings-as-labels: true

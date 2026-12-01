@@ -11,5 +11,25 @@ topology:
       image: ghcr.io/nokia/srlinux:24.10.1
       startup-config: configs/srl2.cli
 
+    gnmic:
+      kind: linux
+      image: ghcr.io/openconfig/gnmic:latest
+      binds:
+        - gnmic.yml:/app/gnmic.yml:ro
+      cmd: --config /app/gnmic.yml subscribe
+      env:
+        SRL_PASSWORD: ${SRL_PASSWORD}
+      ports:
+        - 9273:9273
+
+    prometheus:
+      kind: linux
+      image: prom/prometheus:latest
+      binds:
+        - prometheus/prometheus.yml:/etc/prometheus/prometheus.yml:ro
+      cmd: --config.file=/etc/prometheus/prometheus.yml
+      ports:
+        - 9090:9090
+
   links:
     - endpoints: ["srl1:ethernet-1/1", "srl2:ethernet-1/1"]
