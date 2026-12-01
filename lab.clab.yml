@@ -13,7 +13,7 @@ topology:
 
     gnmic:
       kind: linux
-      image: ghcr.io/openconfig/gnmic:latest
+      image: ghcr.io/openconfig/gnmic:0.50.0
       binds:
         - gnmic.yml:/app/gnmic.yml:ro
       cmd: --config /app/gnmic.yml subscribe
@@ -24,12 +24,25 @@ topology:
 
     prometheus:
       kind: linux
-      image: prom/prometheus:latest
+      image: prom/prometheus:v3.16.0
       binds:
         - prometheus/prometheus.yml:/etc/prometheus/prometheus.yml:ro
       cmd: --config.file=/etc/prometheus/prometheus.yml
       ports:
         - 9090:9090
+
+    grafana:
+      kind: linux
+      image: grafana/grafana:11.6.0
+      binds:
+        - grafana/provisioning:/etc/grafana/provisioning:ro
+        - grafana/dashboards:/var/lib/grafana/dashboards:ro
+      env:
+        GF_AUTH_ANONYMOUS_ENABLED: "true"
+        GF_AUTH_ANONYMOUS_ORG_ROLE: "Admin"
+        GF_AUTH_BASIC_ENABLED: "false"
+      ports:
+        - 3000:3000
 
   links:
     - endpoints: ["srl1:ethernet-1/1", "srl2:ethernet-1/1"]
