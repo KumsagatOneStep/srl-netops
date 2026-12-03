@@ -1,0 +1,9 @@
+cffi==2.1.1
+cryptography==51.0.0
+dictdiffer==0.10.0
+grpcio==1.86.0
+protobuf==7.36.2
+pycparser==3.12
+pygnmi==0.8.15
+PyYAML==6.0.4
+typing_extensions==4.16.0

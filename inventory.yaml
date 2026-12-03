@@ -1,0 +1,7 @@
+nodes:
+  - name: srl1
+    host: clab-srl-netops-srl1
+    port: 57400
+  - name: srl2
+    host: clab-srl-netops-srl2
+    port: 57400

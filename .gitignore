@@ -5,3 +5,5 @@ __pycache__/
 *.pyc
 clab-*/
 .clab
+.venv/
+probe.py

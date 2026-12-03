@@ -1,0 +1,9 @@
+nodes:
+  srl1:
+    interfaces:
+      ethernet-1/1: "link to srl2"
+      system0: "loopback srl1"
+  srl2:
+    interfaces:
+      ethernet-1/1: "link to srl1"
+      system0: "loopback srl2"
